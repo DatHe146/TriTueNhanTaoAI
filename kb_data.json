@@ -1,0 +1,31 @@
+{
+    "dictionary": {
+        "P": "Có học vị Tiến sĩ",
+        "S": "Nộp hồ sơ đúng hạn",
+        "R": "Có bài báo ISI/Scopus",
+        "X": "Là tác giả chính",
+        "T": "Có đủ chứng từ pháp lý",
+        "U": "Hồ sơ hợp lệ cơ bản",
+        "V": "Đủ điều kiện xét đặc cách"
+    },
+    "rules": [
+        {
+            "id": "R1",
+            "premises": ["S", "T"],
+            "conclusion": "U",
+            "desc": "Hồ sơ hợp lệ (Đúng hạn + Đủ chứng từ)"
+        },
+        {
+            "id": "R2",
+            "premises": ["P", "R", "X", "U"],
+            "conclusion": "V",
+            "desc": "Xét đặc cách (Tiến sĩ + ISI + Tác giả chính + Hợp lệ)"
+        },
+        {
+            "id": "R5",
+            "premises": ["P"],
+            "conclusion": "T",
+            "desc": "Tiến sĩ được mặc định đủ chứng từ pháp lý"
+        }
+    ]
+}
