@@ -6,26 +6,74 @@
         "X": "Là tác giả chính",
         "T": "Có đủ chứng từ pháp lý",
         "U": "Hồ sơ hợp lệ cơ bản",
-        "V": "Đủ điều kiện xét đặc cách"
+        "V": "Đủ điều kiện xét đặc cách",
+        "G": "Có chức danh Giáo sư / Phó Giáo sư",
+        "Q": "Có bài báo tạp chí top đầu (Q1)",
+        "M": "Đạt giải thưởng Khoa học cấp Quốc gia",
+        "H": "có thư giới thiệu của Hiệu Trưởng"
     },
     "rules": [
         {
             "id": "R1",
-            "premises": ["S", "T"],
+            "premises": [
+                "S",
+                "T"
+            ],
             "conclusion": "U",
             "desc": "Hồ sơ hợp lệ (Đúng hạn + Đủ chứng từ)"
         },
         {
             "id": "R2",
-            "premises": ["P", "R", "X", "U"],
+            "premises": [
+                "P",
+                "R",
+                "X",
+                "U"
+            ],
             "conclusion": "V",
             "desc": "Xét đặc cách (Tiến sĩ + ISI + Tác giả chính + Hợp lệ)"
         },
         {
             "id": "R5",
-            "premises": ["P"],
+            "premises": [
+                "P"
+            ],
             "conclusion": "T",
             "desc": "Tiến sĩ được mặc định đủ chứng từ pháp lý"
+        },
+        {
+            "id": "R3",
+            "premises": [
+                "G"
+            ],
+            "conclusion": "P",
+            "desc": "GS/PGS mặc định thỏa mãn điều kiện học vị Tiến sĩ"
+        },
+        {
+            "id": "R4",
+            "premises": [
+                "Q"
+            ],
+            "conclusion": "R",
+            "desc": "Bài báo Q1 mặc định đạt chuẩn ISI/Scopus"
+        },
+        {
+            "id": "R6",
+            "premises": [
+                "M",
+                "U"
+            ],
+            "conclusion": "V",
+            "desc": "Đặc cách thẳng cho cán bộ đạt Giải thưởng Quốc gia (Chỉ cần hợp lệ)"
+        },
+        {
+            "id": "R7",
+            "premises": [
+                "H",
+                "U"
+            ],
+            "conclusion": "V",
+            "desc": "Được Hiệu Trưởng giới thiệu và hồ sơ hợp lệ thì đặt cách"
         }
     ]
 }

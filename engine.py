@@ -15,47 +15,54 @@ class InferenceEngine:
         self.load_knowledge_base(kb_file)
 
     def load_knowledge_base(self, kb_file):
-        """Đọc dữ liệu từ file JSON và khởi tạo các đối tượng Rule"""
+        """Nạp tri thức từ file JSON [cite: 105, 161]"""
         if not os.path.exists(kb_file):
-            raise FileNotFoundError(f"Không tìm thấy file {kb_file}. Vui lòng kiểm tra lại!")
-            
+            return
+        
+        self.rules = []
         with open(kb_file, 'r', encoding='utf-8') as f:
             data = json.load(f)
-            self.dictionary = data["dictionary"]
-            for r in data["rules"]:
+            self.dictionary = data.get("dictionary", {})
+            for r in data.get("rules", []):
                 self.rules.append(Rule(r["id"], r["premises"], r["conclusion"], r["desc"]))
 
     def forward_chaining(self, initial_facts, goal):
-        """Thuật toán Suy diễn tiến tự động"""
+        """Thuật toán Suy diễn tiến [cite: 91]"""
         known_facts = set(initial_facts)
         agenda = list(initial_facts)
         trace_log = []
 
-        trace_log.append("--- BẮT ĐẦU XÉT DUYỆT HỒ SƠ ---")
-        trace_log.append(f"Mục tiêu cần chứng minh: {goal} ({self.dictionary.get(goal, goal)})")
-        
-        # Hiển thị dữ liệu đầu vào bằng tiếng Việt
-        input_desc = [self.dictionary.get(f, f) for f in initial_facts]
-        trace_log.append(f"Dữ liệu ban đầu: {', '.join(input_desc)}\n")
-
+        trace_log.append("--- HỆ THỐNG PHÂN TÍCH SUY DIỄN ---")
         while agenda:
             p = agenda.pop(0)
             for rule in self.rules:
-                # Nếu sự thật đang xét nằm trong tiền đề của luật
                 if p in rule.premises:
-                    # Kiểm tra xem TẤT CẢ tiền đề đã thỏa mãn chưa
                     if rule.premises.issubset(known_facts):
                         if rule.conclusion not in known_facts:
                             known_facts.add(rule.conclusion)
                             agenda.append(rule.conclusion)
-                            
-                            # Ghi lại vết suy luận để giải thích
-                            reason = f"[{rule.rule_id}] Vì đã có ({', '.join(rule.premises)}) -> Suy ra {rule.conclusion} ({self.dictionary.get(rule.conclusion, rule.conclusion)})"
-                            trace_log.append(reason)
-                            
+                            trace_log.append(f"[Kích hoạt {rule.rule_id}] Có ({', '.join(rule.premises)}) -> Suy ra {rule.conclusion}")
                             if rule.conclusion == goal:
-                                trace_log.append(f"\n=> KẾT LUẬN: ĐẠT MỤC TIÊU '{goal}'.")
-                                return True, trace_log
-        
-        trace_log.append(f"\n=> KẾT LUẬN: HỒ SƠ KHÔNG ĐẠT YÊU CẦU ĐỂ XÉT DIỆN '{goal}'.")
-        return False, trace_log
+                                return True, trace_log, known_facts
+        return False, trace_log, known_facts
+
+    def analyze_missing_facts(self, current_facts, goal):
+        """Tìm các điều kiện còn thiếu để đạt mục tiêu [cite: 289, 363]"""
+        missing_reasons = []
+        for rule in self.rules:
+            if rule.conclusion == goal:
+                missing_premises = rule.premises - current_facts
+                for m in missing_premises:
+                    if m == 'U': # Nếu thiếu 'Hợp lệ', tìm sâu hơn vào R1
+                        for r_sub in self.rules:
+                            if r_sub.conclusion == 'U':
+                                sub_m = r_sub.premises - current_facts
+                                for sm in sub_m:
+                                    if sm == 'T' and 'P' in current_facts: continue
+                                    missing_reasons.append(f"- Thiếu: {self.dictionary.get(sm, sm)}")
+                    else:
+                        missing_reasons.append(f"- Thiếu: {self.dictionary.get(m, m)}")
+        return list(set(missing_reasons))
+    
+
+    
