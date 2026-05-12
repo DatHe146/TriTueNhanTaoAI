@@ -23,17 +23,6 @@
             "desc": "Hồ sơ hợp lệ (Đúng hạn + Đủ chứng từ)"
         },
         {
-            "id": "R2",
-            "premises": [
-                "P",
-                "R",
-                "X",
-                "U"
-            ],
-            "conclusion": "V",
-            "desc": "Xét đặc cách (Tiến sĩ + ISI + Tác giả chính + Hợp lệ)"
-        },
-        {
             "id": "R5",
             "premises": [
                 "P"
@@ -58,22 +47,20 @@
             "desc": "Bài báo Q1 mặc định đạt chuẩn ISI/Scopus"
         },
         {
-            "id": "R6",
+            "id": "R5",
             "premises": [
-                "M",
-                "U"
+                "M"
             ],
             "conclusion": "V",
-            "desc": "Đặc cách thẳng cho cán bộ đạt Giải thưởng Quốc gia (Chỉ cần hợp lệ)"
+            "desc": "Được đặt cách"
         },
         {
-            "id": "R7",
+            "id": "R6",
             "premises": [
-                "H",
-                "U"
+                "S"
             ],
-            "conclusion": "V",
-            "desc": "Được Hiệu Trưởng giới thiệu và hồ sơ hợp lệ thì đặt cách"
+            "conclusion": "M",
+            "desc": "ổn"
         }
     ]
 }

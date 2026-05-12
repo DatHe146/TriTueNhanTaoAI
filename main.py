@@ -1,4 +1,4 @@
-import tkinter as tk
+import tkinter as tk # thư viện khai báo giao diện đồ hoạ 
 from tkinter import ttk, messagebox
 import json
 import os
@@ -169,11 +169,27 @@ class AppGUI:
     def run_ai(self):
         facts = [k for k, v in self.chk_vars.items() if v.get()]
         if not facts: return messagebox.showwarning("!", "Hãy chọn dữ liệu!")
-        
+         
         self.txt_log.delete(1.0, tk.END); self.txt_rec.delete(1.0, tk.END)
         success, trace, final = self.engine.forward_chaining(facts, "V")
         
-        score = (len({'P', 'R', 'X', 'U'}.intersection(final)) / 4) * 100
+        target_premises = set()
+        # Tìm xem luật nào trỏ tới mục tiêu "V" để lấy danh sách biến yêu cầu
+        for rule in self.engine.rules:
+            if rule.conclusion == "V":
+                target_premises = rule.premises
+                break 
+
+        # Tính % = (Số biến đã đạt được / Tổng số biến yêu cầu) * 100
+        if target_premises:
+            achieved = target_premises.intersection(final)
+            score = (len(achieved) / len(target_premises)) * 100
+        else:
+            score = 0
+            
+        # Ép % về 99 nếu hồ sơ chưa đạt (đề phòng lỗi làm tròn số của máy tính)
+        if not success and score == 100:
+            score = 99
         self.prog["value"] = score; self.lbl_conf.config(text=f"Độ hoàn thiện: {int(score)}%")
         
         for line in trace: self.txt_log.insert(tk.END, line + "\n")

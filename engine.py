@@ -4,7 +4,7 @@ import os
 class Rule:
     def __init__(self, rule_id, premises, conclusion, description):
         self.rule_id = rule_id
-        self.premises = set(premises)
+        self.premises = set(premises)  
         self.conclusion = conclusion
         self.description = description
 
@@ -17,19 +17,21 @@ class InferenceEngine:
     def load_knowledge_base(self, kb_file):
         """Nạp tri thức từ file JSON [cite: 105, 161]"""
         if not os.path.exists(kb_file):
+            # hàm check xem fiel có tồn tại không để tránh sập chương trình
             return
         
         self.rules = []
         with open(kb_file, 'r', encoding='utf-8') as f:
-            data = json.load(f)
-            self.dictionary = data.get("dictionary", {})
-            for r in data.get("rules", []):
+            # with giúp tự động đống file sau khi đọc xong để giải phóng bộ nhớ 
+            data = json.load(f) # ép kiểu toàn bộ file VB json thành một cấi trúc dictionary trong python
+            self.dictionary = data.get("dictionary", {}) # lấy khối dic từ file json nếu không thì trả về rỗng
+            for r in data.get("rules", []): # 
                 self.rules.append(Rule(r["id"], r["premises"], r["conclusion"], r["desc"]))
 
     def forward_chaining(self, initial_facts, goal):
         """Thuật toán Suy diễn tiến [cite: 91]"""
         known_facts = set(initial_facts)
-        agenda = list(initial_facts)
+        agenda = list(initial_facts) 
         trace_log = []
 
         trace_log.append("--- HỆ THỐNG PHÂN TÍCH SUY DIỄN ---")
